@@ -1,6 +1,6 @@
 // =============================================================================
 // FILE: src/components/sections/Products.tsx
-// PURPOSE: The four 1N599 products as linked tiles (logo, category, one-line
+// PURPOSE: The 1N599 products as linked tiles (logo, category, one-line
 //          summary, website), followed by how we build for other industries.
 //          Product data comes from content/knowledge.ts, the same source the
 //          AI assistant answers from, so the tiles and the assistant agree.
@@ -32,6 +32,12 @@ const ACCENTS: Record<string, { glow: string; border: string; text: string; chip
     border: "group-hover:border-indigo-400/50",
     text: "text-indigo-300",
     chip: "border-indigo-400/30 bg-indigo-500/10 text-indigo-200",
+  },
+  brahma: {
+    glow: "from-amber-500/30 via-yellow-500/10 to-transparent",
+    border: "group-hover:border-amber-400/50",
+    text: "text-amber-300",
+    chip: "border-amber-400/30 bg-amber-500/10 text-amber-200",
   },
   sourced: {
     glow: "from-cyan-500/30 via-sky-500/10 to-transparent",
@@ -86,7 +92,7 @@ export default function Products() {
             Our <span className="gradient-text">Products</span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-slate-400">
-            AI products built for real estate, healthcare, hiring and marketing.
+            AI products for real estate, healthcare, hiring and marketing, and private AI that runs on your own servers.
             Pick one to visit its website.
           </p>
         </div>
@@ -106,7 +112,7 @@ export default function Products() {
                     ? () => completeOnboardingStep("opened_the_reelty")
                     : undefined
                 }
-                className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}
+                className={`group relative flex flex-col sm:last:odd:col-span-2 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}
               >
                 <div
                   aria-hidden="true"

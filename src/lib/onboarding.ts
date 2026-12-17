@@ -39,7 +39,7 @@ export const ONBOARDING_STEPS: readonly {
   {
     id: "explored_products",
     title: "Explore products",
-    description: "Look through what we build, starting with real estate.",
+    description: "Look through the products we build.",
     href: "/#products",
   },
   {
