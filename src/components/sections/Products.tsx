@@ -10,10 +10,17 @@
 
 import Image from "next/image";
 import { ArrowUpRight, CloudCog, Workflow } from "lucide-react";
+import { completeOnboardingStep } from "@/lib/onboarding";
 import { PRODUCTS } from "../../../content/knowledge";
 
 // Per-product accent: glow behind the tile, hover border, and link colour.
 const ACCENTS: Record<string, { glow: string; border: string; text: string; chip: string }> = {
+  thereelty: {
+    glow: "from-violet-500/30 via-fuchsia-500/10 to-transparent",
+    border: "group-hover:border-violet-400/50",
+    text: "text-violet-300",
+    chip: "border-violet-400/30 bg-violet-500/10 text-violet-200",
+  },
   medifisys: {
     glow: "from-emerald-500/30 via-teal-500/10 to-transparent",
     border: "group-hover:border-emerald-400/50",
@@ -25,6 +32,12 @@ const ACCENTS: Record<string, { glow: string; border: string; text: string; chip
     border: "group-hover:border-indigo-400/50",
     text: "text-indigo-300",
     chip: "border-indigo-400/30 bg-indigo-500/10 text-indigo-200",
+  },
+  brahma: {
+    glow: "from-amber-500/30 via-yellow-500/10 to-transparent",
+    border: "group-hover:border-amber-400/50",
+    text: "text-amber-300",
+    chip: "border-amber-400/30 bg-amber-500/10 text-amber-200",
   },
   sourced: {
     glow: "from-cyan-500/30 via-sky-500/10 to-transparent",
@@ -79,12 +92,12 @@ export default function Products() {
             Our <span className="gradient-text">Products</span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-slate-400">
-            AI products built for healthcare, hiring and marketing.
+            Private AI that runs on your own servers, and AI products for real estate, healthcare, hiring and marketing.
             Pick one to visit its website.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           {PRODUCTS.map((product) => {
             const accent = ACCENTS[product.id] ?? ACCENTS.sourced;
             return (
@@ -94,7 +107,12 @@ export default function Products() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${product.name}: ${product.summary} Visit ${hostname(product.url)}`}
-                className={`group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}
+                onClick={
+                  product.id === "thereelty"
+                    ? () => completeOnboardingStep("opened_the_reelty")
+                    : undefined
+                }
+                className={`group relative flex flex-col ${PRODUCTS.length % 2 ? "sm:first:col-span-2" : ""} overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}
               >
                 <div
                   aria-hidden="true"

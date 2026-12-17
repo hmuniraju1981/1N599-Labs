@@ -2,7 +2,7 @@
 
 **"For you always"**
 
-Product-based AI company building intelligent products for healthcare, hiring and marketing, and customizing AI products for opportunities across any industry.
+Product-based AI company with products for real estate (TheReelty), healthcare (Medifisys), hiring (BonafideHire), marketing (Sourced) and private on-premise AI (Brahma), building and customizing intelligent products for opportunities across any industry.
 
 🌐 [1n599inc.ai](https://1n599inc.ai)
 

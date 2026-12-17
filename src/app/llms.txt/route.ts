@@ -18,7 +18,7 @@ export function GET() {
   const { address: a, founder: f } = COMPANY;
   const body = `# ${COMPANY.name}
 
-> ${COMPANY.name} is a product-based AI company with a business address in Austin, Texas. It builds AI products for healthcare, hiring and marketing, and builds and customizes AI products for opportunities in any industry. Mission: "${COMPANY.mission}."
+> ${COMPANY.name} is a product-based AI company with a business address in Austin, Texas. It makes AI products for real estate, healthcare, hiring, marketing and private on-premise AI, and builds and customizes AI products for opportunities in any industry. Mission: "${COMPANY.mission}."
 
 - Website: ${SITE_URL}
 - ${f.title}: ${f.name}

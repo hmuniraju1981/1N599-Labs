@@ -57,7 +57,7 @@ export const SITE_JSON_LD = {
       logo: `${SITE_URL}/logo.svg`,
       image: OG_IMAGE,
       description:
-        "1N599 Inc is a product-based AI company building intelligent products for healthcare, hiring and marketing, and customizing AI products for opportunities in any industry.",
+        "1N599 Inc is a product-based AI company with products for real estate, healthcare, hiring, marketing and private on-premise AI, building and customizing intelligent products for any industry.",
       slogan: COMPANY.mission,
       email: COMPANY.email,
       address: {
