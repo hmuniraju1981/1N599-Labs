@@ -41,6 +41,34 @@ export interface Product {
 
 export const PRODUCTS: readonly Product[] = [
   {
+    id: "brahma",
+    name: "Brahma",
+    url: "https://www.brahmaai.app",
+    logo: "/products/brahma.svg",
+    category: "Private AI",
+    tagline: "Private AI on your own servers",
+    summary:
+      "A private AI assistant that knows your company's documents, data and code, and runs entirely on your own servers.",
+    facts: [
+      "A private AI assistant for companies. It runs on the company's own servers: the models, the search and the files stay inside the company's network. Questions and files are never sent to an outside AI company. Only the sign-in page can be reached from outside.",
+      "Eight jobs: Ask Brahma (answers from the company's documents and code, each with the source one click away); Analyst (ask the database in plain English for a number, table or chart — it only reads the database, never changes it); Report refresh (makes last month's Excel report again with this month's numbers, same file and look, after a person checks where each number comes from); IT helpdesk (sorts support email and drafts replies from the company's own guides, or says when no guide answers); Paperwork (reads invoices, forms and contracts from scans, photos and PDFs, checks the sums and flags duplicate bills, then exports to Excel); Meeting notes (turns a recording into a summary, decisions and tasks; the recording stays on the server); Documents and slides (writes Word documents and PowerPoint decks from the company's own files); Brahma Code (writes a code change on a separate branch, runs the tests in a sealed box without internet, and waits for a person's approval).",
+      "Two checks on every answer: one before it is written and one after, and the model that checks is never the model that wrote. Statements that cannot be proven from the sources are held back or marked. If a safety model is not running, Brahma stops instead of answering unchecked.",
+      "Security: people sign in with the company login they already have; every search follows the access rules of the person asking; known kinds of passwords and keys are masked before any AI model reads the text; text that tries to give Brahma hidden orders is screened; a record shows which files each answer used and when.",
+      "People stay in charge: helpdesk replies and mail are drafts that a person sends; report queries, paperwork values, document outlines and code changes wait for a person's approval. Nothing is sent or merged by itself.",
+      "Runs on one server: nine small open-source AI models, loaded together on a single NVIDIA RTX PRO 6000 graphics card (96 GB). A model can be swapped in the settings. Ordinary program code, not AI, handles access rights, sums, dates and filling in files.",
+      "Limits it states openly: there is no extra-large model, so hard questions go to the same writer as normal ones; names and street addresses are not masked; values read from paperwork and finished code are checked by program code, tests and a person rather than by a second AI model.",
+      "Book a demo or ask about pricing: contact@1n599inc.ai. Features: https://www.brahmaai.app/features/",
+    ],
+    pricing: [
+      "No tokens, no meters and no per-question fees: it runs on the company's own server, so asking more does not cost more.",
+      "Pricing is quoted on request — write to contact@1n599inc.ai.",
+    ],
+    prompts: [
+      "Does Brahma send our data to the cloud?",
+      "What can Brahma do for my team?",
+      "How does Brahma check its answers?",
+    ],
+  },  {
     id: "thereelty",
     name: "TheReelty",
     url: "https://thereelty.com",
@@ -157,35 +185,7 @@ export const PRODUCTS: readonly Product[] = [
       "How much is Sourced?",
     ],
   },
-  {
-    id: "brahma",
-    name: "Brahma",
-    url: "https://www.brahmaai.app",
-    logo: "/products/brahma.svg",
-    category: "Private AI",
-    tagline: "Private AI on your own servers",
-    summary:
-      "A private AI assistant that knows your company's documents, data and code, and runs entirely on your own servers.",
-    facts: [
-      "A private AI assistant for companies. It runs on the company's own servers: the models, the search and the files stay inside the company's network. Questions and files are never sent to an outside AI company. Only the sign-in page can be reached from outside.",
-      "Eight jobs: Ask Brahma (answers from the company's documents and code, each with the source one click away); Analyst (ask the database in plain English for a number, table or chart — it only reads the database, never changes it); Report refresh (makes last month's Excel report again with this month's numbers, same file and look, after a person checks where each number comes from); IT helpdesk (sorts support email and drafts replies from the company's own guides, or says when no guide answers); Paperwork (reads invoices, forms and contracts from scans, photos and PDFs, checks the sums and flags duplicate bills, then exports to Excel); Meeting notes (turns a recording into a summary, decisions and tasks; the recording stays on the server); Documents and slides (writes Word documents and PowerPoint decks from the company's own files); Brahma Code (writes a code change on a separate branch, runs the tests in a sealed box without internet, and waits for a person's approval).",
-      "Two checks on every answer: one before it is written and one after, and the model that checks is never the model that wrote. Statements that cannot be proven from the sources are held back or marked. If a safety model is not running, Brahma stops instead of answering unchecked.",
-      "Security: people sign in with the company login they already have; every search follows the access rules of the person asking; known kinds of passwords and keys are masked before any AI model reads the text; text that tries to give Brahma hidden orders is screened; a record shows which files each answer used and when.",
-      "People stay in charge: helpdesk replies and mail are drafts that a person sends; report queries, paperwork values, document outlines and code changes wait for a person's approval. Nothing is sent or merged by itself.",
-      "Runs on one server: nine small open-source AI models, loaded together on a single NVIDIA RTX PRO 6000 graphics card (96 GB). A model can be swapped in the settings. Ordinary program code, not AI, handles access rights, sums, dates and filling in files.",
-      "Limits it states openly: there is no extra-large model, so hard questions go to the same writer as normal ones; names and street addresses are not masked; values read from paperwork and finished code are checked by program code, tests and a person rather than by a second AI model.",
-      "Book a demo or ask about pricing: contact@1n599inc.ai. Features: https://www.brahmaai.app/features/",
-    ],
-    pricing: [
-      "No tokens, no meters and no per-question fees: it runs on the company's own server, so asking more does not cost more.",
-      "Pricing is quoted on request — write to contact@1n599inc.ai.",
-    ],
-    prompts: [
-      "Does Brahma send our data to the cloud?",
-      "What can Brahma do for my team?",
-      "How does Brahma check its answers?",
-    ],
-  },
+
 ];
 
 export function findProduct(id: unknown): Product | undefined {
@@ -213,11 +213,11 @@ export const NEVER_CLAIM = [
 export const SUGGESTED_PROMPTS = [
   "What products does 1N599 offer?",
   "Which product is right for my business?",
+  "What is Brahma?",
   "What is TheReelty?",
   "What is Medifisys?",
   "What is BonafideHire?",
   "What is Sourced?",
-  "What is Brahma?",
 ] as const;
 
 // -----------------------------------------------------------------------------
@@ -226,7 +226,7 @@ export const SUGGESTED_PROMPTS = [
 export const ASSISTANT_UI = {
   eyebrow: "1N599 AI Assistant",
   title: "What do you want to know?",
-  subtitle: "Ask anything about TheReelty, Medifisys, BonafideHire, Sourced or Brahma.",
+  subtitle: "Ask anything about Brahma, TheReelty, Medifisys, BonafideHire or Sourced.",
   allProductsLabel: "All products",
   productsHeading: "Our products",
   followUpLabel: "Try asking",

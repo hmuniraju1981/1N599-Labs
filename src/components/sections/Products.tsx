@@ -92,7 +92,7 @@ export default function Products() {
             Our <span className="gradient-text">Products</span>
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-slate-400">
-            AI products for real estate, healthcare, hiring and marketing, and private AI that runs on your own servers.
+            Private AI that runs on your own servers, and AI products for real estate, healthcare, hiring and marketing.
             Pick one to visit its website.
           </p>
         </div>
@@ -112,7 +112,7 @@ export default function Products() {
                     ? () => completeOnboardingStep("opened_the_reelty")
                     : undefined
                 }
-                className={`group relative flex flex-col sm:last:odd:col-span-2 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}
+                className={`group relative flex flex-col ${PRODUCTS.length % 2 ? "sm:first:col-span-2" : ""} overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}
               >
                 <div
                   aria-hidden="true"
