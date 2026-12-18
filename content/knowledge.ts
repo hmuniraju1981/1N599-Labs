@@ -57,7 +57,7 @@ export const PRODUCTS: readonly Product[] = [
       "People stay in charge: helpdesk replies and mail are drafts that a person sends; report queries, paperwork values, document outlines and code changes wait for a person's approval. Nothing is sent or merged by itself.",
       "Runs on one server: nine small open-source AI models, loaded together on a single NVIDIA RTX PRO 6000 graphics card (96 GB). A model can be swapped in the settings. Ordinary program code, not AI, handles access rights, sums, dates and filling in files.",
       "Limits it states openly: there is no extra-large model, so hard questions go to the same writer as normal ones; names and street addresses are not masked; values read from paperwork and finished code are checked by program code, tests and a person rather than by a second AI model.",
-      "Book a demo or ask about pricing: contact@1n599inc.ai. Features: https://www.brahmaai.app/features/",
+      "Book a demo or ask about pricing: contact@1n599inc.ai.",
     ],
     pricing: [
       "No tokens, no meters and no per-question fees: it runs on the company's own server, so asking more does not cost more.",
@@ -92,7 +92,7 @@ export const PRODUCTS: readonly Product[] = [
       "Agent — $349/month: unlimited listings, CRM, AI video studio, MLS import, commission tracking.",
       "Brokerage — $999/month: everything in Agent plus team features.",
       "Vendor — $125/month: ProConnect placement, service reels, lead access, profile and reviews.",
-      "Monthly plans can be cancelled anytime. Current prices: https://www.thereelty.com/pricing",
+      "Monthly plans can be cancelled anytime. Current prices are on TheReelty's website.",
     ],
     prompts: [
       "Can I sell my home without an agent?",
@@ -120,7 +120,7 @@ export const PRODUCTS: readonly Product[] = [
     ],
     pricing: [
       "Patients pay a refundable booking fee to send a request; the treatment price is quoted in writing by the hospital and paid to the hospital directly.",
-      "Hospitals pay a monthly subscription, with plans by region: https://medifisys.com/pricing",
+      "Hospitals pay a monthly subscription, with plans by region on the Medifisys website.",
     ],
     prompts: [
       "How does booking on Medifisys work?",
@@ -146,7 +146,7 @@ export const PRODUCTS: readonly Product[] = [
       "Published refusals — built against and deliberately not shipped: AI-generated-text detection, authorship comparison between answers, network-origin scoring, and automated face-match thresholds, because of their disparate impact.",
       "Fairness: flag rates per self-identified category are audited; body-derived signals are weighted near zero and dropped on request; groups smaller than five are withheld from reports. Candidates can decline at the consent gate, export, delete and appeal; identity images purge after 72 hours while the decision record survives.",
       "Security: PostgreSQL row-level security for tenant isolation; AES-256-GCM for candidate email addresses and integration credentials. Privacy counsel sign-off is in review, and there is no SOC 2 claim.",
-      "Sales and demos: contact@bonafidehire.com. Sign up: https://app.bonafidehire.com/signup",
+      "Sales and demos: contact@bonafidehire.com. Sign-up is on the BonafideHire website.",
     ],
     pricing: [
       "Per evaluation, with a 14-day trial then an annual commitment.",
@@ -291,7 +291,7 @@ Answer ONLY from the facts above. Never invent features, integrations,
 timelines, customer counts, case studies, metrics or statistics. If asked for
 something not covered, say plainly that you don't have that detail and point
 to the product's website. Prices can change — when quoting one, it is fine to
-point to the product's pricing page.
+point to the product's website.
 
 TheReelty does NOT offer any of the following; never claim it does:
 ${negatives}
@@ -312,5 +312,11 @@ continue being useful within scope.
 
 # CLOSING
 End substantive answers with one concrete next step, usually the relevant
-product's website. One next step, not a menu. Skip it on trivial exchanges.`;
+product's website. One next step, not a menu. Skip it on trivial exchanges.
+
+# LINKS
+Link a product only by the exact home-page URL shown in its heading above
+(for example ${PRODUCTS[0].url}). Never link a sub-page such as /features,
+/pricing or /signup, and never make up a URL: the visitor should land on the
+product's home page.`;
 }
