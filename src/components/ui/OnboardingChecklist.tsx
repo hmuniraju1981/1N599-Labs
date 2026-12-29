@@ -1,6 +1,6 @@
 // =============================================================================
 // FILE: src/components/ui/OnboardingChecklist.tsx
-// PURPOSE: Homepage-only five-step getting-started checklist.
+// PURPOSE: Homepage-only getting-started checklist.
 //
 //          Collapsible until every step is done. Progress is local to this
 //          origin (localStorage key 1n599-onboarding). Completing a step also
@@ -21,7 +21,6 @@ import { COMPANY } from "@/lib/constants";
 import { readConsent, subscribeConsent } from "@/lib/consent";
 import {
   completeOnboardingStep,
-  FUNNEL_EVENTS,
   isOnboardingComplete,
   ONBOARDING_STEPS,
   readOnboarding,
@@ -55,7 +54,7 @@ export default function OnboardingChecklist() {
 
   const collapsed = collapseOverride ?? done;
   const bannerOpen = consent === "undecided";
-  const count = FUNNEL_EVENTS.filter((id) => completed.includes(id)).length;
+  const count = ONBOARDING_STEPS.filter((step) => completed.includes(step.id)).length;
 
   useEffect(() => {
     const target = document.getElementById("products");
@@ -123,7 +122,7 @@ export default function OnboardingChecklist() {
               Getting started
             </span>
             <span className="block text-xs text-slate-400">
-              {done ? "All five steps complete" : `${count} of ${FUNNEL_EVENTS.length} complete`}
+              {done ? `All ${ONBOARDING_STEPS.length} steps complete` : `${count} of ${ONBOARDING_STEPS.length} complete`}
             </span>
           </button>
           <button

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "preview": "npm run build && wrangler pages dev out --kv RATE_LIMIT",
+    "test": "node --test content/knowledge.test.mjs",
+    "preview": "npm run build && wrangler pages dev out --kv RATE_LIMIT --compatibility-date=2026-08-18",
     "deploy": "npm run build && wrangler pages deploy out --project-name=1n599-inc",
     "deploy:email": "wrangler deploy --config workers/email/wrangler.jsonc",
     "deploy:all": "npm run deploy:email && npm run deploy"

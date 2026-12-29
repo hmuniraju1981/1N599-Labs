@@ -9,7 +9,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, CloudCog, Workflow } from "lucide-react";
+import { ArrowUpRight, Clock, CloudCog, Workflow } from "lucide-react";
 import { completeOnboardingStep } from "@/lib/onboarding";
 import { PRODUCTS } from "../../../content/knowledge";
 
@@ -93,7 +93,7 @@ export default function Products() {
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-slate-400">
             Private AI that runs on your own servers, and AI products for real estate, healthcare, hiring and marketing.
-            Pick one to visit its website.
+            Pick one that is live to visit its website.
           </p>
         </div>
 
@@ -101,18 +101,21 @@ export default function Products() {
           {PRODUCTS.map((product) => {
             const accent = ACCENTS[product.id] ?? ACCENTS.sourced;
             return (
+              // An <a> with no href is HTML's placeholder link: not focusable or clickable.
               <a
                 key={product.id}
-                href={product.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${product.name}: ${product.summary} Visit ${hostname(product.url)}`}
+                {...(!product.comingSoon && {
+                  href: product.url,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  "aria-label": `${product.name}: ${product.summary} Visit ${hostname(product.url)}`,
+                })}
                 onClick={
-                  product.id === "thereelty"
+                  product.id === "thereelty" && !product.comingSoon
                     ? () => completeOnboardingStep("opened_the_reelty")
                     : undefined
                 }
-                className={`group relative flex flex-col ${PRODUCTS.length % 2 ? "sm:first:col-span-2" : ""} overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}
+                className={`group relative flex flex-col ${PRODUCTS.length % 2 ? "sm:first:col-span-2" : ""} overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur-sm transition-all duration-500 ${product.comingSoon ? "" : `hover:-translate-y-1 hover:bg-white/[0.05] hover:shadow-2xl hover:shadow-black/40 ${accent.border}`}`}
               >
                 <div
                   aria-hidden="true"
@@ -120,7 +123,7 @@ export default function Products() {
                 />
 
                 <div className="relative mb-8 flex items-start justify-between gap-4">
-                  <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0b1020] shadow-lg shadow-black/30 transition-transform duration-500 group-hover:scale-105">
+                  <div className={`flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0b1020] shadow-lg shadow-black/30 transition-transform duration-500 ${product.comingSoon ? "" : "group-hover:scale-105"}`}>
                     <Image src={product.logo} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
                   </div>
                   <span className={`rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${accent.chip}`}>
@@ -132,8 +135,17 @@ export default function Products() {
                 <p className="relative mb-8 flex-1 leading-relaxed text-slate-300">{product.summary}</p>
 
                 <span className={`relative inline-flex items-center gap-2 text-sm font-semibold ${accent.text}`}>
-                  Visit {hostname(product.url)}
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  {product.comingSoon ? (
+                    <>
+                      <Clock className="h-4 w-4" aria-hidden="true" />
+                      Coming soon
+                    </>
+                  ) : (
+                    <>
+                      Visit {hostname(product.url)}
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </>
+                  )}
                 </span>
               </a>
             );

@@ -27,7 +27,7 @@ export function GET() {
 
 ## Products
 
-${PRODUCTS.map((p) => `- [${p.name}](${p.url}): ${p.summary} Runs on its own website, separate from ${COMPANY.domain}.`).join("\n")}
+${PRODUCTS.map((p) => p.comingSoon ? `- ${p.name} (coming soon, not available yet): ${p.summary}` : `- [${p.name}](${p.url}): ${p.summary} Runs on its own website, separate from ${COMPANY.domain}.`).join("\n")}
 - Custom AI products: ${COMPANY.name} applies its product-building experience to new industries — designing, building, integrating and scaling AI products around a customer's users, workflows, data and market.
 
 ## Company

@@ -10,10 +10,12 @@
 //          when the visitor has consented to analytics — see posthog.tsx.
 // =============================================================================
 
+import { isComingSoon } from "../../content/knowledge";
+
 export const ONBOARDING_STORAGE_KEY = "1n599-onboarding";
 
-// Order is the funnel. Privacy copy, the checklist, and PostHog event names all
-// derive from this list so they cannot drift.
+// Order is the funnel: every event this site can record. The checklist shows the
+// subset in ONBOARDING_STEPS.
 export const FUNNEL_EVENTS = [
   "asked_assistant",
   "explored_products",
@@ -24,12 +26,14 @@ export const FUNNEL_EVENTS = [
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];
 
-export const ONBOARDING_STEPS: readonly {
+interface OnboardingStep {
   id: FunnelEvent;
   title: string;
   description: string;
   href?: string;
-}[] = [
+}
+
+const ALL_STEPS: readonly OnboardingStep[] = [
   {
     id: "asked_assistant",
     title: "Ask the assistant",
@@ -60,6 +64,11 @@ export const ONBOARDING_STEPS: readonly {
     description: "Send this page to a colleague.",
   },
 ];
+
+// Nobody can open a product that has not launched, so its step is not asked for.
+export const ONBOARDING_STEPS = ALL_STEPS.filter(
+  (step) => step.id !== "opened_the_reelty" || !isComingSoon("thereelty"),
+);
 
 const CHANGE_EVENT = "1n599-onboarding-change";
 
@@ -109,7 +118,7 @@ export function readOnboarding(): FunnelEvent[] {
 }
 
 export function isOnboardingComplete(completed: FunnelEvent[] = readOnboarding()): boolean {
-  return FUNNEL_EVENTS.every((id) => completed.includes(id));
+  return ONBOARDING_STEPS.every((step) => completed.includes(step.id));
 }
 
 export function subscribeOnboarding(listener: () => void): () => void {

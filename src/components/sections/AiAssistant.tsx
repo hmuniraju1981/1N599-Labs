@@ -31,6 +31,7 @@ import {
   ASSISTANT_UI,
   PRODUCTS,
   SUGGESTED_PROMPTS,
+  productPrompts,
   type Product,
 } from "../../../content/knowledge";
 import { completeOnboardingStep } from "@/lib/onboarding";
@@ -167,7 +168,7 @@ export default function AiAssistant() {
   const focus = PRODUCTS.find((p) => p.id === focusId) ?? null;
   const hasConversation = messages.length > 0;
 
-  const prompts: readonly string[] = focus ? focus.prompts : SUGGESTED_PROMPTS;
+  const prompts: readonly string[] = focus ? productPrompts(focus) : SUGGESTED_PROMPTS;
   const askedPrompts = new Set(
     messages.filter((m) => m.role === "user").map((m) => m.content),
   );
@@ -338,7 +339,7 @@ export default function AiAssistant() {
   const productButton = (product: Product | null, compact: boolean) => {
     const active = (product?.id ?? null) === focusId;
     const name = product ? product.name : ASSISTANT_UI.allProductsLabel;
-    const sub = product ? product.category : `Ask across all ${PRODUCTS.length}`;
+    const sub = product ? `${product.category}${product.comingSoon ? " · Coming soon" : ""}` : `Ask across all ${PRODUCTS.length}`;
     return (
       <button
         key={product?.id ?? "all"}
@@ -360,6 +361,7 @@ export default function AiAssistant() {
         <span className="min-w-0">
           <span className={`block truncate font-medium ${active ? "text-white" : "text-slate-200"} ${compact ? "text-[13px]" : "text-sm"}`}>
             {name}
+            {compact && product?.comingSoon && <span className="text-slate-400"> · Soon</span>}
           </span>
           {!compact && (
             <span className="block truncate text-xs text-slate-500">{sub}</span>
@@ -433,15 +435,19 @@ export default function AiAssistant() {
                     <p className="text-sm font-semibold text-white">{focus.name}</p>
                   </div>
                   <p className="mb-3 text-xs leading-relaxed text-slate-400">{focus.tagline}</p>
-                  <a
-                    href={focus.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-cyan-300 hover:text-cyan-200"
-                  >
-                    {focus.url.replace("https://", "")}
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
+                  {focus.comingSoon ? (
+                    <p className="text-xs font-medium text-cyan-300">Coming soon</p>
+                  ) : (
+                    <a
+                      href={focus.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-cyan-300 hover:text-cyan-200"
+                    >
+                      {focus.url.replace("https://", "")}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </>
               ) : (
                 <>
