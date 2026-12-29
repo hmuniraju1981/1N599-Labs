@@ -81,7 +81,8 @@ export const SITE_JSON_LD = {
         // resolves to a different user, so it is deliberately left out.
         sameAs: [founder.resumeUrl],
       },
-      owns: PRODUCTS.map((p) => ({
+      // Coming-soon products are left out: structured data is read as a claim.
+      owns: PRODUCTS.filter((p) => !p.comingSoon).map((p) => ({
         "@type": "SoftwareApplication",
         name: p.name,
         url: p.url,

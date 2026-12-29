@@ -122,7 +122,7 @@ export default function PrivacyPolicy() {
           <Definition term="Consent and onboarding storage">
             Your analytics choice is kept in localStorage on this device under the
             key <code className="text-cyan-300 text-sm">1n599-consent</code>. On the
-            homepage, a getting-started checklist stores which of the five steps
+            homepage, a getting-started checklist stores which steps
             you have finished under{" "}
             <code className="text-cyan-300 text-sm">1n599-onboarding</code>. That
             progress stays in your browser; we do not read it on the server.

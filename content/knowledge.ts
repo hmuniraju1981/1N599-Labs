@@ -37,6 +37,10 @@ export interface Product {
   facts: readonly string[];
   pricing: readonly string[];
   prompts: readonly string[];
+  // Not open to customers yet. The one switch for this: it drops the link from
+  // the tile, assistant panel, llms.txt and JSON-LD, and withholds facts and
+  // pricing from the assistant. Delete the line to launch the product.
+  comingSoon?: boolean;
 }
 
 export const PRODUCTS: readonly Product[] = [
@@ -72,6 +76,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "thereelty",
     name: "TheReelty",
     url: "https://thereelty.com",
+    comingSoon: true,
     logo: "/products/thereelty.png",
     category: "Real estate",
     tagline: "Agentic AI for real estate",
@@ -132,6 +137,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "bonafidehire",
     name: "BonafideHire",
     url: "https://bonafidehire.com",
+    comingSoon: true,
     logo: "/products/bonafidehire.svg",
     category: "Hiring",
     tagline: "Async video interviews with integrity you can defend",
@@ -187,6 +193,17 @@ export const PRODUCTS: readonly Product[] = [
   },
 
 ];
+
+export const isComingSoon = (id: string): boolean =>
+  PRODUCTS.some((p) => p.id === id && p.comingSoon);
+
+// A product's own prompts ask about pricing and features the assistant will not
+// discuss before launch.
+export function productPrompts(p: Product): readonly string[] {
+  return p.comingSoon
+    ? [`What will ${p.name} do?`, `Can I use ${p.name} today?`, `How do I hear when ${p.name} launches?`]
+    : p.prompts;
+}
 
 export function findProduct(id: unknown): Product | undefined {
   return typeof id === "string" ? PRODUCTS.find((p) => p.id === id) : undefined;
@@ -247,7 +264,14 @@ export const ASSISTANT_UI = {
 // -----------------------------------------------------------------------------
 export function buildSystemPrompt(focus?: Product): string {
   const productBlocks = PRODUCTS.map(
-    (p) => `## ${p.name} (${p.url}) — ${p.category}
+    (p) => p.comingSoon
+      ? `## ${p.name} — ${p.category} — coming soon
+${p.tagline}.
+
+Facts:
+- Not available yet. When it launches: ${p.summary}
+- To hear about the launch, write to contact@1n599inc.ai.`
+      : `## ${p.name} (${p.url}) — ${p.category}
 ${p.tagline}.
 
 Facts:
@@ -293,6 +317,13 @@ something not covered, say plainly that you don't have that detail and point
 to the product's website. Prices can change — when quoting one, it is fine to
 point to the product's website.
 
+# NOT LAUNCHED YET
+A product marked "coming soon" is not open to customers. Say so whenever you
+mention it. Never say it can be bought, tried or signed up for today, never give
+a price or launch date (say you have none to share, not that none exists), and
+never link its website. Do not recommend it as
+something to use now.
+
 TheReelty does NOT offer any of the following; never claim it does:
 ${negatives}
 
@@ -312,11 +343,11 @@ continue being useful within scope.
 
 # CLOSING
 End substantive answers with one concrete next step, usually the relevant
-product's website. One next step, not a menu. Skip it on trivial exchanges.
+product's website (for a coming soon product, contact@1n599inc.ai). One next step, not a menu. Skip it on trivial exchanges.
 
 # LINKS
 Link a product only by the exact home-page URL shown in its heading above
-(for example ${PRODUCTS[0].url}). Never link a sub-page such as /features,
+(for example ${PRODUCTS[0].url}). A heading with no URL gets no link. Never link a sub-page such as /features,
 /pricing or /signup, and never make up a URL: the visitor should land on the
 product's home page.`;
 }

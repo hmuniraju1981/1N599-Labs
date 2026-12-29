@@ -17,6 +17,7 @@ npm run dev          # local dev, no Functions
 npm run build        # static export to out/
 npm run lint         # eslint
 npx tsc --noEmit     # typecheck (build also runs this)
+npm test             # guards the comingSoon switch in content/knowledge.ts
 
 npm run preview      # build + serve out/ with Functions and a local KV
 npm run deploy       # build + deploy the Pages site
@@ -39,7 +40,8 @@ visibly change the scene for no reason.
 
 ## Verifying a change
 
-Nothing here is covered by tests, so verify against the deployed site:
+Only the `comingSoon` switch is covered by tests (`npm test`), so verify the
+rest against the deployed site:
 
 ```bash
 # assistant — X-Model header names the model that actually answered

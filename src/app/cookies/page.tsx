@@ -63,7 +63,7 @@ export default function CookiePolicy() {
           <LI>
             <Term>Homepage getting-started progress.</Term> Stored in localStorage
             under <code className="text-cyan-300 text-sm">1n599-onboarding</code>{" "}
-            so the five-step checklist can pick up where you left off. It is not
+            so the checklist can pick up where you left off. It is not
             used to identify you across sites.
           </LI>
           <LI>
